@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitrakote Falls — Travel Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --navy: #0f2942;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --text: #1e293b;
+      --muted: #526071;
+      --border: #e2dfd7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--navy);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .topbar span { color: rgba(255,255,255,0.78); font-size: 0.82rem; font-weight: 500; }
+
+    /* Full-screen PC Split Hero */
+    .hero-split {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      min-height: 540px;
+      background: linear-gradient(145deg, #0b2239 0%, #0f2942 55%, #0f766e 100%);
+      color: #fff;
+    }
+    .hero-copy {
+      padding: 3.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #ccfbf1;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.15rem, 3.6vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .hero-copy h2 {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: #99f6e4;
+      margin-top: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+    .hero-copy hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin: 0.35rem 0 1.2rem;
+      max-width: 560px;
+    }
+    .hero-copy p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 580px;
+      margin-bottom: 0.95rem;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 580px;
+      margin-top: 0.65rem;
+    }
+    .fact-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+    }
+    .fact-box small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #99f6e4;
+      font-weight: 700;
+    }
+    .fact-box strong { font-size: 0.95rem; color: #fff; }
+    mark {
+      background: #ccfbf1;
+      color: #0f2942;
+      padding: 0.12rem 0.48rem;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .hero-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+      cursor: pointer;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .hero-media:hover img { transform: scale(1.03); }
+    .hero-caption {
+      position: absolute;
+      left: 1.25rem;
+      bottom: 1.25rem;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    /* Destinations Section */
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3rem 3rem 3.75rem;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.85rem;
+    }
+    .sec-head h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .sec-head p { color: var(--muted); font-size: 0.96rem; }
+
+    ul.dest-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(300px, 1fr));
+      gap: 1.65rem;
+    }
+    .dest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(15, 41, 66, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .dest-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--teal);
+      box-shadow: 0 18px 38px rgba(15, 41, 66, 0.11);
+    }
+    .dest-img-wrap {
+      height: 245px;
+      overflow: hidden;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+    .dest-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .dest-card:hover .dest-img-wrap img { transform: scale(1.04); }
+
+    .dest-body { padding: 1.55rem 1.6rem 1.7rem; flex: 1; display: flex; flex-direction: column; gap: 0.7rem; }
+    .dest-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .dest-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+    }
+    .dest-dist { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .dest-body strong {
+      font-size: 1.28rem;
+      color: var(--navy);
+      display: block;
+      line-height: 1.25;
+    }
+    .dest-body p { font-size: 0.96rem; color: var(--muted); line-height: 1.65; }
+    .dest-points {
+      list-style: disc;
+      padding-left: 1.15rem;
+      color: #334155;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.32rem;
+      margin-top: 0.15rem;
+    }
+    .dest-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .preview-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preview-btn:hover { background: var(--teal); }
+
+    .note-bar {
+      margin-top: 2.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 1.15rem 1.45rem;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.84);
+      display: none;
+      place-items: center;
+      padding: 1.5rem;
+      z-index: 60;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-box {
+      max-width: 980px;
+      width: 100%;
+      background: #0f2942;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-box img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      background: #081726;
+      display: block;
+    }
+    .lightbox-info { padding: 1.1rem 1.35rem; color: #fff; }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+    .lightbox-bar span { font-size: 1.05rem; font-weight: 700; }
+    .lightbox-info p { font-size: 0.92rem; color: rgba(255,255,255,0.84); }
+    .lightbox-close {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-split { grid-template-columns: 1fr; }
+      .hero-media { min-height: 320px; }
+      ul.dest-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 0.85rem 1.15rem; }
+      .hero-copy, .container { padding: 2rem 1.25rem; }
+      .hero-facts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Purpose: HTML5 travel information webpage showcasing Chitrakote Falls and three nearby destinations. -->
+  <nav class="topbar">
+    <a href="../index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Hub
+    </a>
+    <span>Practical 1 • Unit 1</span>
+  </nav>
+
+  <header class="hero-split">
+    <div class="hero-copy">
+      <span class="badge">Bastar Tourism Guide</span>
+      <h1>Chitrakote Falls</h1>
+      <h2>Bastar District, Chhattisgarh, India</h2>
+      <hr>
+      <p>
+        Known as the <strong>Niagara of India</strong>, Chitrakote Falls is a horseshoe-shaped
+        waterfall on the Indravati River. During monsoon, water fans out across nearly 300 meters
+        with dramatic mist, rainbows, and golden sunset views.
+      </p>
+      <p>
+        Watchpoints, boating zones, and tribal terracotta/bastar-art stalls make it a complete day trip.
+        <br>
+        <em>Best time to visit:</em> <mark>July to February</mark> (July–Oct for peak flow, Nov–Feb for clear trails).
+      </p>
+      <div class="hero-facts">
+        <div class="fact-box"><small>Width</small><strong>~300 Meters</strong></div>
+        <div class="fact-box"><small>River</small><strong>Indravati River</strong></div>
+        <div class="fact-box"><small>Ideal Stay</small><strong>Half to Full Day</strong></div>
+      </div>
+    </div>
+
+    <div
+      class="hero-media"
+      data-src="assets/chitrakote.jpg"
+      data-title="Chitrakote Falls (Sunset Viewpoint)"
+      data-desc="Broad horseshoe waterfall on the Indravati River with sunset reflections and cliffside viewing decks."
+    >
+      <img src="assets/chitrakote.jpg" alt="Chitrakote Falls on the Indravati River at sunset">
+      <div class="hero-caption">Chitrakote Falls • Click to inspect</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sec-head">
+      <div>
+        <h3>Top Three Places to Visit Nearby</h3>
+        <p>Detailed highlights, ideal timings, and quick visitor notes for each stop.</p>
+      </div>
+    </div>
+
+    <ul class="dest-grid">
+      <li class="dest-card">
+        <div
+          class="dest-img-wrap"
+          data-src="assets/tirathgarh.jpg"
+          data-title="Tirathgarh Waterfall"
+          data-desc="Multi-tiered cascades inside Kanger Valley surrounded by dense Sal forests and viewing platforms."
+        >
+          <img src="assets/tirathgarh.jpg" alt="Tirathgarh Waterfall cascades">
+        </div>
+        <div class="dest-body">
+          <div class="dest-meta-top">
+            <span class="dest-tag">Cascades</span>
+            <span class="dest-dist">~35 km from Jagdalpur</span>
+          </div>
+          <strong>Tirathgarh Waterfall</strong>
+          <p>
+            Famous for stepped white-water drops cutting through dark rock ledges inside Kanger Valley.
+            Morning light and post-monsoon greenery make the lower viewpoints especially photogenic.
+          </p>
+          <ul class="dest-points">
+            <li><strong>Highlights:</strong> Tiered falls, forest steps, valley breeze</li>
+            <li><strong>Best Time:</strong> August to January (daylight hours)</li>
+          </ul>
+          <div class="dest-footer">
+            <span>Suggested: 2–3 hrs</span>
+            <button
+              type="button"
+              class="preview-btn"
+              data-src="assets/tirathgarh.jpg"
+              data-title="Tirathgarh Waterfall"
+              data-desc="Multi-tiered cascades inside Kanger Valley surrounded by dense Sal forests and viewing platforms."
+            >Inspect Photo</button>
+          </div>
+        </div>
+      </li>
+
+      <li class="dest-card">
+        <div
+          class="dest-img-wrap"
+          data-src="assets/kanger-valley.jpg"
+          data-title="Kanger Valley National Park"
+          data-desc="Biodiversity hotspot known for limestone caves, wooded corridors, and guided eco-trails."
+        >
+          <img src="assets/kanger-valley.jpg" alt="Kanger Valley National Park entrance">
+        </div>
+        <div class="dest-body">
+          <div class="dest-meta-top">
+            <span class="dest-tag">National Park</span>
+            <span class="dest-dist">~27 km from Jagdalpur</span>
+          </div>
+          <strong>Kanger Valley National Park</strong>
+          <p>
+            A protected biosphere reserve anchoring Bastar's ecology. Visitors explore limestone formations,
+            birdlife corridors, and quiet woodland routes with forest entry permits.
+          </p>
+          <ul class="dest-points">
+            <li><strong>Highlights:</strong> Cave circuits, Sal canopy, eco-tourism</li>
+            <li><strong>Tip:</strong> Carry ID, water, and follow ranger rules</li>
+          </ul>
+          <div class="dest-footer">
+            <span>Suggested: 3–4 hrs</span>
+            <button
+              type="button"
+              class="preview-btn"
+              data-src="assets/kanger-valley.jpg"
+              data-title="Kanger Valley National Park"
+              data-desc="Biodiversity hotspot known for limestone caves, wooded corridors, and guided eco-trails."
+            >Inspect Photo</button>
+          </div>
+        </div>
+      </li>
+
+      <li class="dest-card">
+        <div
+          class="dest-img-wrap"
+          data-src="assets/danteshwari.jpg"
+          data-title="Danteshwari Temple"
+          data-desc="Historic shrine in Dantewada representing Bastar's living temple traditions and local heritage."
+        >
+          <img src="assets/danteshwari.jpg" alt="Danteshwari Temple heritage architecture">
+        </div>
+        <div class="dest-body">
+          <div class="dest-meta-top">
+            <span class="dest-tag">Heritage</span>
+            <span class="dest-dist">Dantewada Heritage Zone</span>
+          </div>
+          <strong>Danteshwari Temple</strong>
+          <p>
+            One of the region's most revered cultural landmarks, blending traditional courtyard architecture
+            with local festivals and devotional gatherings across southern Chhattisgarh.
+          </p>
+          <ul class="dest-points">
+            <li><strong>Highlights:</strong> Courtyard layout, regional lore, crafts</li>
+            <li><strong>Etiquette:</strong> Modest dress &amp; calm queue discipline</li>
+          </ul>
+          <div class="dest-footer">
+            <span>Suggested: 1–2 hrs</span>
+            <button
+              type="button"
+              class="preview-btn"
+              data-src="assets/danteshwari.jpg"
+              data-title="Danteshwari Temple"
+              data-desc="Historic shrine in Dantewada representing Bastar's living temple traditions and local heritage."
+            >Inspect Photo</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="note-bar">
+      <strong>Travel Tip:</strong> Start early from Jagdalpur or Bhilai, check local forest-gate timings before
+      heading into park zones, and keep wet-weather footwear handy near viewpoints.
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-info">
+        <div class="lightbox-bar">
+          <span id="lightboxTitle">Destination</span>
+          <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+        </div>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+
+    function resolveAssetPath(src) {
+      const fallbacks = {
+        "assets/tirathgarh.jpg": "assets/Tirathgarh Waterfall.jpg",
+        "assets/kanger-valley.jpg": "assets/Kanger Valley National Park.jpg",
+        "assets/danteshwari.jpg": "assets/Danteswari temple.jpg",
+        "assets/chitrakote.jpg": "assets/chitrakoot waterfall (2).jpg"
+      };
+      return fallbacks[src] || src;
+    }
+
+    document.querySelectorAll(".dest-img-wrap img, .hero-media img").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "1";
+        const altSrc = encodeURI(resolveAssetPath(img.getAttribute("src")));
+        img.src = altSrc;
+        const card = img.closest(".dest-card, .hero-media");
+        if (card) {
+          card.querySelectorAll("[data-src]").forEach((el) => { el.dataset.src = altSrc; });
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-src]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (el.classList.contains("hero-media") && e.target.closest(".hero-caption") === null && e.target !== el.querySelector("img")) return;
+        const card = el.closest(".dest-card, .hero-media");
+        const img = card ? card.querySelector("img") : null;
+        lightboxImg.src = img ? img.currentSrc || img.src : el.dataset.src;
+        lightboxImg.alt = el.dataset.title;
+        lightboxTitle.textContent = el.dataset.title;
+        lightboxDesc.textContent = el.dataset.desc || "";
+        lightbox.classList.add("open");
+      });
+    });
+
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+  </script>
+</body>
+</html>

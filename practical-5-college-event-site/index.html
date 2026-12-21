@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCode Summit 2026 — College Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .rsvp-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .dl-btn {
+      flex: 1;
+      background-color: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.7rem 1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dl-btn:hover { background-color: #0b5c56; }
+
+    .admin-gate {
+      margin-top: 1.15rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.9rem;
+    }
+    .admin-toggle-btn {
+      width: 100%;
+      background: #f1f5f9;
+      color: #0f2942;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 0.58rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-toggle-btn:hover { background: #e2e8f0; }
+
+    .admin-login-row {
+      display: none;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .admin-login-row.open { display: flex; }
+    .admin-login-row input {
+      flex: 1;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .admin-login-row button {
+      background: #0f2942;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-err {
+      color: #b91c1c;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    .admin-db-panel {
+      display: none;
+      margin-top: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+    .admin-db-panel.open { display: block; }
+    .admin-db-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f2942;
+    }
+    .admin-db-btns { display: flex; gap: 0.4rem; }
+    .mini-btn {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0f2942;
+      cursor: pointer;
+    }
+    .mini-btn.danger { color: #b91c1c; border-color: #fecaca; }
+
+    .saved-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.78rem;
+      color: #1e293b;
+    }
+    .saved-item button {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Hub
+    </a>
+    <span class="unit-tag">Practical 5 • Unit 5</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="pill">Annual Tech Summit • Rungta International Skills University</span>
+      <h1>CampusCode Summit 2026</h1>
+      <div class="meta">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          March 14, 2026
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Main Auditorium, Bhilai Campus
+        </span>
+      </div>
+
+      <div class="banner-wrap">
+        <img id="eventBanner" src="assets/banner.jpg" alt="CampusCode Summit 2026 Banner" class="banner">
+      </div>
+
+      <div class="hero-cta">
+        <button type="button" class="cta-btn" id="openRsvpBtn">Quick RSVP / Download Ticket</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Event Schedule</h2>
+        <span class="chip">Full Day • 09:30 AM – 05:30 PM</span>
+      </div>
+
+      <div class="timeline">
+        <div class="slot">
+          <span class="time">09:30 AM</span>
+          <div>
+            <strong>Inauguration &amp; Keynote</strong>
+            <p>Opening address on applied AI, cloud architecture, and modern web engineering.</p>
+          </div>
+        </div>
+        <div class="slot">
+          <span class="time">11:00 AM</span>
+          <div>
+            <strong>Live Coding &amp; UI Finals</strong>
+            <p>Shortlisted student teams build responsive interfaces and prototypes live.</p>
+          </div>
+        </div>
+        <div class="slot">
+          <span class="time">02:30 PM</span>
+          <div>
+            <strong>Project Demos</strong>
+            <p>Interactive showcase of student web, FastAPI, and Python applications.</p>
+          </div>
+        </div>
+        <div class="slot">
+          <span class="time">04:30 PM</span>
+          <div>
+            <strong>Awards &amp; Closing</strong>
+            <p>Winner announcements, participation certificates, and vote of thanks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel contact-grid">
+      <div>
+        <h2>Contact Details</h2>
+        <p class="contact-sub">Reach out to the student organizing desk for passes, team slots, or queries.</p>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-item">
+          <small>Coordinator Desk</small>
+          <strong>events-cs@rungta.org</strong>
+        </div>
+        <div class="contact-item">
+          <small>Helpline Phone</small>
+          <strong>+91-788-000-0000</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    School of Computer Science &amp; Engineering • Rungta International Skills University
+  </footer>
+
+  <!-- User RSVP Modal (Ticket Download Only) + Locked Admin Database -->
+  <div class="modal-backdrop" id="rsvpModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Reserve CampusCode Seat</h3>
+        <button type="button" class="modal-close" id="closeRsvp" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="rsvpName">Student Name</label>
+            <input type="text" id="rsvpName" required placeholder="Enter your name">
+          </div>
+          <div class="field">
+            <label for="rsvpDept">Branch / Section</label>
+            <input type="text" id="rsvpDept" required placeholder="e.g. B.Tech CSE-AIML (1A)">
+          </div>
+          <button type="submit" class="cta-btn full">Confirm &amp; Generate Ticket</button>
+        </form>
+
+        <div class="rsvp-confirm" id="rsvpConfirm"></div>
+        <div class="rsvp-actions" id="rsvpActions" style="display:none;">
+          <button type="button" class="dl-btn" id="downloadLatestBtn">Download Ticket (PNG)</button>
+        </div>
+
+        <!-- Admin-Only Database Gate -->
+        <div class="admin-gate">
+          <button type="button" class="admin-toggle-btn" id="adminToggleBtn">Admin Database Access</button>
+
+          <div class="admin-login-row" id="adminLoginRow">
+            <input type="password" id="adminPinInput" placeholder="Enter Admin PIN">
+            <button type="button" id="adminUnlockBtn">Unlock</button>
+          </div>
+          <div class="admin-err" id="adminErr">Invalid Admin PIN.</div>
+
+          <div class="admin-db-panel" id="adminDbPanel">
+            <div class="admin-db-head">
+              <span id="adminCount">Admin DB (0)</span>
+              <div class="admin-db-btns">
+                <button type="button" class="mini-btn" id="exportJsonBtn">Export JSON</button>
+                <button type="button" class="mini-btn danger" id="clearDbBtn">Clear DB</button>
+                <button type="button" class="mini-btn" id="lockAdminBtn">Lock</button>
+              </div>
+            </div>
+            <ul class="saved-list" id="adminSavedList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "campuscode2026_admin_rsvps";
+    const ADMIN_PIN = "admin2026";
+    let latestPass = null;
+    let isAdminUnlocked = false;
+
+    const bannerImg = document.getElementById("eventBanner");
+    const bannerFallbacks = ["assets/banner.png", "assets/banner.webp"];
+    let bannerIdx = 0;
+    bannerImg.addEventListener("error", () => {
+      if (bannerIdx < bannerFallbacks.length) {
+        bannerImg.src = bannerFallbacks[bannerIdx++];
+      }
+    });
+
+    const rsvpModal = document.getElementById("rsvpModal");
+    const rsvpForm = document.getElementById("rsvpForm");
+    const rsvpConfirm = document.getElementById("rsvpConfirm");
+    const rsvpActions = document.getElementById("rsvpActions");
+
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const adminLoginRow = document.getElementById("adminLoginRow");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const adminUnlockBtn = document.getElementById("adminUnlockBtn");
+    const adminErr = document.getElementById("adminErr");
+    const adminDbPanel = document.getElementById("adminDbPanel");
+    const adminCount = document.getElementById("adminCount");
+    const adminSavedList = document.getElementById("adminSavedList");
+
+    function loadAdminDb() {
+      try {
+        return JSON.parse(localStorage.getItem(DB_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAdminDb(list) {
+      localStorage.setItem(DB_KEY, JSON.stringify(list));
+    }
+
+    function downloadTicketPNG(pass) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 420;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 900, 420);
+      grad.addColorStop(0, "#0b2239");
+      grad.addColorStop(0.55, "#0f2942");
+      grad.addColorStop(1, "#0f766e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 900, 420);
+
+      ctx.strokeStyle = "rgba(204, 251, 241, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, 852, 372);
+
+      ctx.fillStyle = "#99f6e4";
+      ctx.font = "bold 18px Inter, Arial, sans-serif";
+      ctx.fillText("RUNGTA INTERNATIONAL SKILLS UNIVERSITY • ENTRY PASS", 54, 72);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 42px Inter, Arial, sans-serif";
+      ctx.fillText("CampusCode Summit 2026", 54, 130);
+
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "20px Inter, Arial, sans-serif";
+      ctx.fillText("March 14, 2026  •  Main Auditorium, Bhilai Campus", 54, 168);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.25)";
+      ctx.beginPath();
+      ctx.moveTo(54, 198);
+      ctx.lineTo(846, 198);
+      ctx.stroke();
+
+      ctx.fillStyle = "#99f6e4";
+      ctx.font = "bold 16px Inter, Arial, sans-serif";
+      ctx.fillText("ATTENDEE NAME", 54, 242);
+      ctx.fillText("BRANCH / SECTION", 54, 316);
+      ctx.fillText("PASS CODE", 560, 242);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px Inter, Arial, sans-serif";
+      ctx.fillText(pass.name, 54, 278);
+      ctx.font = "bold 24px Inter, Arial, sans-serif";
+      ctx.fillText(pass.dept, 54, 350);
+
+      ctx.fillStyle = "#ccfbf1";
+      ctx.font = "bold 34px monospace";
+      ctx.fillText(pass.code, 560, 282);
+
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.font = "16px Inter, Arial, sans-serif";
+      ctx.fillText(`Issued: ${pass.date}`, 560, 346);
+
+      const link = document.createElement("a");
+      link.download = `CampusCode-Pass-${pass.code}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function renderAdminDb() {
+      if (!isAdminUnlocked) return;
+      const list = loadAdminDb();
+      adminCount.textContent = `Admin DB (${list.length})`;
+      if (list.length === 0) {
+        adminSavedList.innerHTML = '<li class="saved-item"><span>No entries in admin database.</span></li>';
+        return;
+      }
+      adminSavedList.innerHTML = "";
+      list.forEach((p) => {
+        const li = document.createElement("li");
+        li.className = "saved-item";
+        const info = document.createElement("span");
+        info.textContent = `${p.name} • ${p.dept} (${p.code})`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "PNG";
+        btn.addEventListener("click", () => downloadTicketPNG(p));
+        li.appendChild(info);
+        li.appendChild(btn);
+        adminSavedList.appendChild(li);
+      });
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      adminDbPanel.classList.remove("open");
+      adminLoginRow.classList.remove("open");
+      adminPinInput.value = "";
+      adminErr.style.display = "none";
+    }
+
+    document.getElementById("openRsvpBtn").addEventListener("click", () => {
+      rsvpConfirm.textContent = "";
+      rsvpConfirm.classList.remove("show");
+      rsvpActions.style.display = "none";
+      lockAdmin();
+      rsvpModal.classList.add("open");
+    });
+
+    function closeModal() {
+      lockAdmin();
+      rsvpModal.classList.remove("open");
+    }
+
+    document.getElementById("closeRsvp").addEventListener("click", closeModal);
+    rsvpModal.addEventListener("click", (e) => {
+      if (e.target === rsvpModal) closeModal();
+    });
+
+    rsvpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("rsvpName").value.trim();
+      const dept = document.getElementById("rsvpDept").value.trim();
+      const code = "CC26-" + Math.floor(1000 + Math.random() * 9000);
+      const date = new Date().toLocaleString("en-IN");
+
+      latestPass = { name, dept, code, date };
+      const list = loadAdminDb();
+      list.unshift(latestPass);
+      saveAdminDb(list);
+
+      rsvpConfirm.textContent = `Seat reserved for ${name} • Pass: ${code}`;
+      rsvpConfirm.classList.add("show");
+      rsvpActions.style.display = "flex";
+      rsvpForm.reset();
+      renderAdminDb();
+    });
+
+    document.getElementById("downloadLatestBtn").addEventListener("click", () => {
+      if (latestPass) downloadTicketPNG(latestPass);
+    });
+
+    adminToggleBtn.addEventListener("click", () => {
+      if (isAdminUnlocked) return;
+      adminLoginRow.classList.toggle("open");
+      adminErr.style.display = "none";
+      adminPinInput.focus();
+    });
+
+    adminUnlockBtn.addEventListener("click", () => {
+      if (adminPinInput.value === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        adminErr.style.display = "none";
+        adminLoginRow.classList.remove("open");
+        adminDbPanel.classList.add("open");
+        renderAdminDb();
+      } else {
+        adminErr.style.display = "block";
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", lockAdmin);
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const data = JSON.stringify(loadAdminDb(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "campuscode-2026-admin-rsvps.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clearDbBtn").addEventListener("click", () => {
+      localStorage.removeItem(DB_KEY);
+      renderAdminDb();
+    });
+  </script>
+</body>
+</html>

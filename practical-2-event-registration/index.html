@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechnoSprint 2026 — Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --navy: #0f2942;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2dfd7;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--navy);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 1rem; }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .topbar span { color: rgba(255,255,255,0.75); font-size: 0.8rem; font-weight: 500; }
+    .admin-trigger {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-trigger:hover { background: var(--teal); border-color: var(--teal); }
+
+    /* Full-screen PC Split Layout */
+    .page-grid {
+      flex: 1;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      min-height: calc(100vh - 58px);
+    }
+
+    .info-pane {
+      background: linear-gradient(155deg, #0b2239 0%, #0f2942 52%, #0f766e 100%);
+      color: #fff;
+      padding: 3.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #ccfbf1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      width: fit-content;
+    }
+    .info-pane h1 {
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+    .info-pane p.lead {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.84);
+      line-height: 1.65;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .highlights { display: grid; gap: 1rem; max-width: 460px; }
+    .hi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+    }
+    .hi-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(255,255,255,0.15);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hi-item strong { display: block; font-size: 0.92rem; }
+    .hi-item span { font-size: 0.82rem; color: rgba(255,255,255,0.78); }
+
+    .pane-foot {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .form-pane {
+      padding: 3rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem;
+      box-shadow: 0 18px 42px rgba(15, 41, 66, 0.06);
+    }
+    .card h2 { color: var(--navy); font-size: 1.45rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.65rem; }
+
+    .field { margin-bottom: 1.05rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="password"], select {
+      width: 100%;
+      padding: 0.72rem 0.88rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    fieldset { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.1rem; }
+    legend { font-size: 0.83rem; font-weight: 600; padding: 0 0.4rem; color: #334155; }
+    .radio-group { display: flex; gap: 1.5rem; }
+    .inline { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 500; cursor: pointer; margin: 0; font-size: 0.9rem; }
+
+    .terms {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.4rem;
+    }
+    .actions { display: flex; gap: 0.85rem; }
+    button {
+      padding: 0.82rem 1rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+    .actions button { flex: 1; }
+    .submit { background: var(--navy); color: #fff; border: none; }
+    .submit:hover { background: var(--teal); transform: translateY(-1px); }
+    .reset { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    .reset:hover { background: #f1f5f9; }
+
+    /* Ticket Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .ticket {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .ticket-head {
+      background: linear-gradient(135deg, #0f2942, #0f766e);
+      color: #fff;
+      padding: 1.65rem 1.5rem;
+      text-align: center;
+    }
+    .check-circle {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      display: grid; place-items: center; margin: 0 auto 0.75rem;
+    }
+    .ticket-body { padding: 1.5rem; }
+    .reg-id {
+      background: var(--teal-soft); color: var(--teal);
+      text-align: center; padding: 0.7rem; border-radius: 10px;
+      font-weight: 800; letter-spacing: 0.08em; font-size: 0.98rem; margin-bottom: 1.2rem;
+    }
+    .detail-grid { display: grid; gap: 0.65rem; margin-bottom: 1.35rem; }
+    .detail-row { display: flex; justify-content: space-between; font-size: 0.88rem; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.45rem; }
+    .detail-row span { color: var(--muted); }
+    .detail-row strong { color: var(--navy); }
+    .ticket-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .download-btn { background: var(--teal); color: #fff; border: none; }
+    .download-btn:hover { background: #0d625b; }
+    .close-btn { background: var(--navy); color: #fff; border: none; }
+    .close-btn:hover { background: #163b5c; }
+
+    /* Admin Panel Modal */
+    .admin-panel {
+      background: #fff;
+      width: 100%;
+      max-width: 980px;
+      max-height: 88vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .admin-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .admin-head h2 { font-size: 1.1rem; font-weight: 700; }
+    .admin-body { padding: 1.4rem 1.5rem; overflow: auto; }
+    .pin-box { max-width: 360px; margin: 1.2rem auto; text-align: center; }
+    .pin-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.85rem; }
+    .error-text { color: var(--danger); font-size: 0.82rem; font-weight: 600; margin-top: 0.5rem; min-height: 1.2em; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .toolbar input { max-width: 280px; padding: 0.55rem 0.75rem; font-size: 0.86rem; }
+    .tool-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .btn-sm { padding: 0.5rem 0.85rem; font-size: 0.82rem; border-radius: 8px; }
+    .btn-teal { background: var(--teal); color: #fff; border: none; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-ghost { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 0.65rem 0.6rem; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: var(--navy); font-weight: 700; position: sticky; top: 0; }
+    .del-link { color: var(--danger); background: none; border: none; padding: 0.25rem 0.45rem; font-size: 0.8rem; cursor: pointer; }
+
+    @media (max-width: 960px) {
+      .page-grid { grid-template-columns: 1fr; }
+      .info-pane { padding: 2.25rem 1.5rem; }
+      .form-pane { padding: 2rem 1.25rem; }
+    }
+    @media (max-width: 560px) {
+      .row, .ticket-actions { grid-template-columns: 1fr; }
+      .card { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-left">
+      <a href="../index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Hub
+      </a>
+      <span>Practical 2 • Unit 2</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="admin-trigger" id="openAdminBtn">Admin</button>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <aside class="info-pane">
+      <div>
+        <span class="badge">Rungta International Skills University • 2026</span>
+        <h1>TechnoSprint 2026 Registration</h1>
+        <p class="lead">
+          Annual inter-departmental coding, UI/UX, and robotics showcase. Register now to receive your
+          instant downloadable entry pass.
+        </p>
+
+        <div class="highlights">
+          <div class="hi-item">
+            <div class="hi-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div><strong>Instant Digital Pass</strong><span>Auto-generated Pass ID with PNG download</span></div>
+          </div>
+          <div class="hi-item">
+            <div class="hi-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><strong>Main Auditorium, Bhilai</strong><span>Open for solo &amp; team (up to 4) participants</span></div>
+          </div>
+          <div class="hi-item">
+            <div class="hi-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div><strong>Private Ticket Storage</strong><span>Entries saved for Admin verification only</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane-foot">
+        School of Computer Science &amp; Engineering • Bhilai Campus
+      </div>
+    </aside>
+
+    <section class="form-pane">
+      <div class="card">
+        <h2>Participant Details</h2>
+        <p class="sub">Fill in your details below to generate your official event pass.</p>
+
+        <form id="regForm">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" required placeholder="Enter your full name">
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" type="email" required placeholder="name@rungta.org">
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="dob">Date of Birth</label>
+              <input id="dob" type="date" required>
+            </div>
+            <div class="field">
+              <label for="category">Event Category</label>
+              <select id="category" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="24-Hour Hackathon">24-Hour Hackathon</option>
+                <option value="Frontend Web Sprint">Frontend Web Sprint</option>
+                <option value="Applied AI Pitch">Applied AI Pitch</option>
+                <option value="Line Follower Challenge">Line Follower Challenge</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Participation Mode</legend>
+            <div class="radio-group">
+              <label class="inline"><input type="radio" name="mode" value="Solo" required> Solo</label>
+              <label class="inline"><input type="radio" name="mode" value="Team"> Team (Up to 4)</label>
+            </div>
+          </fieldset>
+
+          <div class="terms">
+            <label class="inline"><input type="checkbox" required> I accept the event rules, code of conduct, and terms &amp; conditions.</label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="submit">Submit &amp; Get Pass</button>
+            <button type="reset" class="reset">Reset Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- User Pass Modal -->
+  <div class="modal-backdrop" id="ticketModal">
+    <div class="ticket">
+      <div class="ticket-head">
+        <div class="check-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Registration Confirmed!</h2>
+        <p>Your entry pass for TechnoSprint 2026 is ready.</p>
+      </div>
+      <div class="ticket-body">
+        <div class="reg-id" id="ticketId">PASS ID: TS26-0000</div>
+        <div class="detail-grid">
+          <div class="detail-row"><span>Participant</span><strong id="tName">—</strong></div>
+          <div class="detail-row"><span>Email</span><strong id="tEmail">—</strong></div>
+          <div class="detail-row"><span>Phone</span><strong id="tPhone">—</strong></div>
+          <div class="detail-row"><span>Category</span><strong id="tCat">—</strong></div>
+          <div class="detail-row"><span>Mode</span><strong id="tMode">—</strong></div>
+        </div>
+        <div class="ticket-actions">
+          <button type="button" class="download-btn" id="downloadTicketBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Ticket
+          </button>
+          <button type="button" class="close-btn" id="closeTicketModal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Registry Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <h2>Admin Ticket Registry (Saved Locally)</h2>
+        <button type="button" class="admin-trigger" id="closeAdminBtn">Close</button>
+      </div>
+      <div class="admin-body">
+        <div class="pin-box" id="pinView">
+          <p>Enter Admin PIN to view registered tickets.</p>
+          <input type="password" id="adminPinInput" placeholder="Enter PIN (default: 2026)">
+          <button type="button" class="submit btn-sm" style="width:100%;margin-top:0.7rem;" id="verifyPinBtn">Unlock Registry</button>
+          <div class="error-text" id="pinError"></div>
+        </div>
+
+        <div id="registryView" style="display:none;">
+          <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Search Pass ID, name, email...">
+            <div class="tool-btns">
+              <button type="button" class="btn-sm btn-teal" id="exportCsvBtn">Export CSV</button>
+              <button type="button" class="btn-sm btn-danger" id="clearAllBtn">Clear All</button>
+              <button type="button" class="btn-sm btn-ghost" id="lockAdminBtn">Lock</button>
+            </div>
+          </div>
+          <div style="overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pass ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Category</th><th>Mode</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="registryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "technosprint_2026_tickets";
+    const ADMIN_PIN = "2026";
+    let adminUnlocked = false;
+    let currentTicket = null;
+
+    const form = document.getElementById("regForm");
+    const ticketModal = document.getElementById("ticketModal");
+    const adminModal = document.getElementById("adminModal");
+    const pinView = document.getElementById("pinView");
+    const registryView = document.getElementById("registryView");
+    const pinError = document.getElementById("pinError");
+    const registryBody = document.getElementById("registryBody");
+    const searchInput = document.getElementById("searchInput");
+
+    function loadTickets() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveTickets(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function escapeHtml(v) { const d = document.createElement("div"); d.textContent = v; return d.innerHTML; }
+
+    function downloadTicketPng(ticket) {
+      const c = document.createElement("canvas");
+      c.width = 900;
+      c.height = 520;
+      const ctx = c.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#f5f3ee";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Card
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(36, 36, 828, 448);
+
+      // Header band
+      const grad = ctx.createLinearGradient(36, 36, 864, 176);
+      grad.addColorStop(0, "#0f2942");
+      grad.addColorStop(1, "#0f766e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(36, 36, 828, 138);
+
+      ctx.fillStyle = "#99f6e4";
+      ctx.font = "700 18px Inter, Arial, sans-serif";
+      ctx.fillText("OFFICIAL ENTRY PASS", 76, 82);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 38px Inter, Arial, sans-serif";
+      ctx.fillText("TechnoSprint 2026", 76, 130);
+
+      ctx.textAlign = "right";
+      ctx.font = "700 22px Inter, Arial, sans-serif";
+      ctx.fillStyle = "#ccfbf1";
+      ctx.fillText(ticket.passId, 824, 118);
+      ctx.textAlign = "left";
+
+      // Fields
+      const fields = [
+        ["PARTICIPANT", ticket.name, 76, 232],
+        ["EMAIL", ticket.email, 470, 232],
+        ["PHONE", ticket.phone, 76, 322],
+        ["MODE", ticket.mode, 470, 322],
+        ["CATEGORY", ticket.category, 76, 412],
+        ["VENUE", "Main Auditorium, Bhilai", 470, 412]
+      ];
+      fields.forEach(([label, val, x, y]) => {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "700 13px Inter, Arial, sans-serif";
+        ctx.fillText(label, x, y);
+        ctx.fillStyle = "#0f2942";
+        ctx.font = "700 22px Inter, Arial, sans-serif";
+        ctx.fillText(String(val), x, y + 30);
+      });
+
+      // Border
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 36, 828, 448);
+
+      const link = document.createElement("a");
+      link.download = `${ticket.passId}-technosprint-pass.png`;
+      link.href = c.toDataURL("image/png");
+      link.click();
+    }
+
+    function renderRegistry() {
+      const q = searchInput.value.trim().toLowerCase();
+      const rows = loadTickets().filter((t) =>
+        [t.passId, t.name, t.email, t.phone, t.category, t.mode]
+          .some((field) => String(field).toLowerCase().includes(q))
+      );
+      if (!rows.length) {
+        registryBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:1.25rem;">No tickets found.</td></tr>';
+        return;
+      }
+      registryBody.innerHTML = rows.map((t) => `
+        <tr>
+          <td><strong>${escapeHtml(t.passId)}</strong></td>
+          <td>${escapeHtml(t.name)}</td>
+          <td>${escapeHtml(t.email)}</td>
+          <td>${escapeHtml(t.phone)}</td>
+          <td>${escapeHtml(t.category)}</td>
+          <td>${escapeHtml(t.mode)}</td>
+          <td><button type="button" class="del-link" data-id="${escapeHtml(t.passId)}">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      currentTicket = {
+        passId: "TS26-" + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        dob: document.getElementById("dob").value,
+        category: document.getElementById("category").value,
+        mode: document.querySelector('input[name="mode"]:checked')?.value || "Solo",
+        createdAt: new Date().toISOString()
+      };
+
+      const list = loadTickets();
+      list.unshift(currentTicket);
+      saveTickets(list);
+
+      document.getElementById("ticketId").textContent = `PASS ID: ${currentTicket.passId}`;
+      document.getElementById("tName").textContent = currentTicket.name;
+      document.getElementById("tEmail").textContent = currentTicket.email;
+      document.getElementById("tPhone").textContent = currentTicket.phone;
+      document.getElementById("tCat").textContent = currentTicket.category;
+      document.getElementById("tMode").textContent = currentTicket.mode;
+
+      ticketModal.classList.add("open");
+      if (adminUnlocked) renderRegistry();
+    });
+
+    document.getElementById("downloadTicketBtn").addEventListener("click", () => {
+      if (currentTicket) downloadTicketPng(currentTicket);
+    });
+
+    document.getElementById("closeTicketModal").addEventListener("click", () => {
+      ticketModal.classList.remove("open");
+      form.reset();
+    });
+
+    function openAdmin() {
+      adminModal.classList.add("open");
+      pinError.textContent = "";
+      if (adminUnlocked) {
+        pinView.style.display = "none";
+        registryView.style.display = "block";
+        renderRegistry();
+      } else {
+        pinView.style.display = "block";
+        registryView.style.display = "none";
+        document.getElementById("adminPinInput").focus();
+      }
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+    document.addEventListener("keydown", (e) => { if (e.altKey && e.key.toLowerCase() === "a") openAdmin(); });
+    document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+
+    document.getElementById("verifyPinBtn").addEventListener("click", () => {
+      if (document.getElementById("adminPinInput").value.trim() === ADMIN_PIN) {
+        adminUnlocked = true;
+        document.getElementById("adminPinInput").value = "";
+        pinView.style.display = "none";
+        registryView.style.display = "block";
+        renderRegistry();
+      } else {
+        pinError.textContent = "Invalid Admin PIN.";
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      adminUnlocked = false;
+      registryView.style.display = "none";
+      pinView.style.display = "block";
+    });
+
+    searchInput.addEventListener("input", renderRegistry);
+    registryBody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".del-link");
+      if (!btn) return;
+      saveTickets(loadTickets().filter((t) => t.passId !== btn.dataset.id));
+      renderRegistry();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      if (!confirm("Delete all saved tickets?")) return;
+      saveTickets([]);
+      renderRegistry();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = loadTickets();
+      if (!rows.length) return;
+      const header = ["Pass ID", "Name", "Email", "Phone", "DOB", "Category", "Mode", "Created At"];
+      const csv = [
+        header.join(","),
+        ...rows.map((r) => [r.passId, r.name, r.email, r.phone, r.dob, r.category, r.mode, r.createdAt]
+          .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "technosprint-2026-tickets.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

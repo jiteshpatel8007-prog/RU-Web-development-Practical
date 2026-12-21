@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development Lab — Set B | Jitesh Patel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f6f4ef;
+      color: #1f2421;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #1b365d;
+      color: #ffffff;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    header p { opacity: 0.9; font-size: 0.95rem; }
+    main {
+      max-width: 1050px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #d8d4ca;
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #1b365d;
+      box-shadow: 0 10px 22px rgba(27, 54, 93, 0.1);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0f5c6e;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      color: #1b365d;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: #4a524d;
+      margin-bottom: 1.2rem;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #1b365d;
+      color: #ffffff;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #0f5c6e; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: #5b635e;
+      border-top: 1px solid #d8d4ca;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Development Laboratory (Set B)</h1>
+    <p>Course Code: RU-100-01-00002-V2 | Rungta International Skills University, Bhilai</p>
+    <p style="margin-top: 0.35rem;"><strong>Student:</strong> Jitesh Patel &nbsp;|&nbsp; <strong>ERP ID:</strong> RU-26-00191</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">Practical 1 • Unit 1</span>
+          <h2>Travel Information Webpage</h2>
+          <p>Simple HTML5 webpage featuring Chitrakote Falls with headings, lists, and text formatting tags.</p>
+        </div>
+        <a class="btn" href="practical-1-travel/index.html">Open Practical 1</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Practical 2 • Unit 2</span>
+          <h2>Online Event Registration</h2>
+          <p>HTML5 registration form with validation, input types, dropdown, radio buttons, and terms checkbox.</p>
+        </div>
+        <a class="btn" href="practical-2-event-registration/index.html">Open Practical 2</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Practical 3 • Unit 3</span>
+          <h2>Responsive Course Page</h2>
+          <p>Styled with external CSS Grid, hover pseudo-classes, and media queries for mobile screens.</p>
+        </div>
+        <a class="btn" href="practical-3-course-page/index.html">Open Practical 3</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Practical 4 • Unit 4</span>
+          <h2>Interactive Calculator</h2>
+          <p>JavaScript calculator using separate functions, event listeners, DOM updates, and zero-division check.</p>
+        </div>
+        <a class="btn" href="practical-4-calculator/index.html">Open Practical 4</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Practical 5 • Unit 5</span>
+          <h2>College Event Website</h2>
+          <p>Structured HTML/CSS site with schedule, venue, and assets deployed on GitHub Pages.</p>
+        </div>
+        <a class="btn" href="practical-5-college-event-site/index.html">Open Practical 5</a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    Submitted by Jitesh Patel (B.Tech CSE — AI &amp; ML, Sec 1A) | jitesh.patel@rungta.org
+  </footer>
+</body>
+</html>
