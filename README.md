@@ -29,10 +29,14 @@
 
 ## Live Deployment & Links
 
-| Target | Purpose | URL |
+| Target | Purpose | Live URL |
 | :--- | :--- | :--- |
 | **Main Hub (`index.html`)** | Central launcher connecting all 5 practicals | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/ |
-| **Practical 5 Live Site** | CampusCode Summit 2026 event portal & RSVP system | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-5-college-event-site/ |
+| **Practical 1 — Travel Showcase** | Destination cards & local photography gallery | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-1-travel/ |
+| **Practical 2 — Event Registration** | Registration form & input controls | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-2-event-registration/ |
+| **Practical 3 — Course Page** | Course landing page & external stylesheet | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-3-course-page/ |
+| **Practical 4 — Calculator** | Interactive arithmetic calculator (`calculator.js`) | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-4-calculator/ |
+| **Practical 5 — CampusCode Summit 2026** | Event portal, RSVP modal, Canvas PNG pass & PIN-gated Admin DB | https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-5-college-event-site/ |
 | **Source Repository** | Version-controlled codebase & commit history | https://github.com/jiteshpatel8007-prog/RU-Web-development-Practical |
 
 ---
@@ -45,13 +49,13 @@ This repository organizes five laboratory assignments into **isolated, self-cont
 
 ## Practicals Matrix
 
-| Unit | Module Name | Folder | Primary Artifacts | Key Capabilities |
-| :---: | :--- | :--- | :--- | :--- |
-| **Unit 1** | **Travel Showcase** | `practical-1-travel/` | `index.html`, `assets/*.jpg` | Destination cards, local photography assets, semantic layout |
-| **Unit 2** | **Event Registration** | `practical-2-event-registration/` | `index.html` | Registration form structure, input validation & semantic grouping |
-| **Unit 3** | **Course Landing Page** | `practical-3-course-page/` | `index.html`, `styles.css` | External stylesheet separation, typography hierarchy, section rhythm |
-| **Unit 4** | **Interactive Calculator** | `practical-4-calculator/` | `index.html`, `calculator.js` | DOM event handling, arithmetic state, keypad UX |
-| **Unit 5** | **CampusCode Summit 2026** | `practical-5-college-event-site/` | `index.html`, `styles.css`, `assets/banner.jpg` | Event timeline, RSVP modal, Canvas PNG ticket export, PIN-gated Admin DB |
+| Unit | Module Name | Folder | Live Page | Primary Artifacts | Key Capabilities |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **Unit 1** | **Travel Showcase** | `practical-1-travel/` | [Open](https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-1-travel/) | `index.html`, `assets/*.jpg` | Destination cards, local photography assets, semantic layout |
+| **Unit 2** | **Event Registration** | `practical-2-event-registration/` | [Open](https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-2-event-registration/) | `index.html` | Registration form structure, input validation & semantic grouping |
+| **Unit 3** | **Course Landing Page** | `practical-3-course-page/` | [Open](https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-3-course-page/) | `index.html`, `styles.css` | External stylesheet separation, typography hierarchy, section rhythm |
+| **Unit 4** | **Interactive Calculator** | `practical-4-calculator/` | [Open](https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-4-calculator/) | `index.html`, `calculator.js` | DOM event handling, arithmetic state, keypad UX |
+| **Unit 5** | **CampusCode Summit 2026** | `practical-5-college-event-site/` | [Open](https://jiteshpatel8007-prog.github.io/RU-Web-development-Practical/practical-5-college-event-site/) | `index.html`, `styles.css`, `assets/banner.jpg` | Event timeline, RSVP modal, Canvas PNG ticket export, PIN-gated Admin DB |
 
 ---
 
